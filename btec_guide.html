@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل جمل الأمر - BTEC Command Verbs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cairo:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --primary-accent: #3b82f6;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-dark);
+      color: white;
+      background-image: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: transparent;
+      transition: background 0.3s;
+    }
+
+    .glass-card.pass::before {
+      background: #10b981;
+    }
+
+    .glass-card.merit::before {
+      background: #3b82f6;
+    }
+
+    .glass-card.distinction::before {
+      background: #f59e0b;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px) scale(1.01);
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .level-badge {
+      font-size: 0.7rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 9999px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-pass {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-merit {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .badge-distinction {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .search-container {
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-input {
+      background: rgba(15, 23, 42, 0.6);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      color: white;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary-accent);
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .filter-btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .filter-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40%;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    .bg-watermark {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 6rem;
+      opacity: 0.03;
+      font-weight: 900;
+      pointer-events: none;
+      z-index: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 0.5s ease-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .frequency-bar {
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .frequency-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-accent), #8b5cf6);
+    }
+  </style>
+</head>
+
+<body class="p-4 md:p-8 min-h-screen flex flex-col">
+
+  <header class="text-center mb-12 animate-fade-in-up" style="animation-delay: 0.1s;">
+    <div
+      class="inline-block p-2 px-4 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-bold mb-4">
+      BTEC Level 3 National
+    </div>
+    <h1
+      class="text-5xl md:text-7xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 font-cairo">
+      دليل جمل الأمر
+    </h1>
+    <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+      المرجع الشامل لفهم وتطبيق جمل الأمر في امتحانات وتقارير بيرسون BTEC
+    </p>
+  </header>
+
+  <div class="sticky top-4 z-50 mb-10 animate-fade-in-up" style="animation-delay: 0.2s;">
+    <div class="search-container shadow-2xl rounded-2xl">
+      <input type="text" id="searchInput" placeholder="ابحث عن جملة، أو معنى، أو مستوى..."
+        class="search-input w-full px-6 py-4 rounded-2xl text-lg block pr-14 dir-rtl">
+      <div class="absolute left-6 top-1/2 transform -translate-y-1/2 text-gray-500">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="flex flex-wrap justify-center gap-3 mt-4">
+      <button onclick="filterVerbs('all')"
+        class="filter-btn active px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-gray-300 transition border border-white/5 shadow-lg"
+        data-filter="all">الكل</button>
+      <button onclick="filterVerbs('pass')"
+        class="filter-btn px-5 py-2 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/40 text-emerald-400 transition border border-emerald-500/20 shadow-lg"
+        data-filter="pass">Pass (النجاح)</button>
+      <button onclick="filterVerbs('merit')"
+        class="filter-btn px-5 py-2 rounded-xl bg-blue-950/40 hover:bg-blue-900/40 text-blue-400 transition border border-blue-500/20 shadow-lg"
+        data-filter="merit">Merit (التفوق)</button>
+      <button onclick="filterVerbs('distinction')"
+        class="filter-btn px-5 py-2 rounded-xl bg-amber-950/40 hover:bg-amber-900/40 text-amber-400 transition border border-amber-500/20 shadow-lg"
+        data-filter="distinction">Distinction (الامتياز)</button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div id="statsBar" class="text-center text-gray-500 text-sm mb-8 animate-fade-in-up" style="animation-delay: 0.3s;">
+    جاري تحميل البيانات...
+  </div>
+
+  <!-- Content Grid -->
+  <div id="verbsGrid"
+    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-[1600px] mx-auto pb-20 px-4">
+    <!-- Cards injected via JS -->
+  </div>
+
+  <!-- No Results State -->
+  <div id="noResults" class="hidden text-center py-20 animate-fade-in-up">
+    <div class="bg-slate-800/50 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-gray-500" fill="none" viewBox="0 0 24 24"
+        stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+    </div>
+    <h3 class="text-2xl font-bold text-gray-300 mb-2">لا توجد نتائج</h3>
+    <p class="text-gray-500">حاول البحث بكلمة مختلفة أو تغيير الفلتر</p>
+  </div>
+
+  <footer class="mt-auto text-center py-8 text-gray-600 border-t border-white/5">
+    <p>&copy; 2026 AF BTEC. منصة شاملة لطلاب BTEC في الأردن.</p>
+  </footer>
+
+  <script>
+    // Full Data from source
+    const passVerbs = [{ id: 1, nameEn: "Describe", nameAr: "صف", meaningEn: "Give a detailed account of something, like its features or process.", meaningAr: "شرح ميزات الشيء بفقرة صغيرة (مثل وصف مواصفات هاتف).", exampleEn: "Describe computer components.", exampleAr: "صف مكونات الحاسوب.", frequency: 95, level: "pass" }, { id: 2, nameEn: "Identify", nameAr: "سمي / حدد", meaningEn: "List or name main points or characteristics without detail.", meaningAr: "ذكر رؤوس أقلام أو نقاط أساسية بدون شرح طويل.", exampleEn: "Identify types of networks.", exampleAr: "حدد أنواع الشبكات.", frequency: 88, level: "pass" }, { id: 3, nameEn: "List", nameAr: "اكتب قائمة", meaningEn: "Provide items in a series without explanation.", meaningAr: "كتابة المعلومات على شكل نقاط فقط بدون أي شرح.", exampleEn: "List Office programs.", exampleAr: "اكتب قائمة ببرامج الأوفيس.", frequency: 92, level: "pass" }, { id: 4, nameEn: "State", nameAr: "اذكر", meaningEn: "Express information clearly and briefly.", meaningAr: "تقديم جواب مباشر وواضح ومختصر جداً.", exampleEn: "State the capital of Jordan.", exampleAr: "اذكر عاصمة الأردن.", frequency: 85, level: "pass" }, { id: 5, nameEn: "Define", nameAr: "عرف", meaningEn: "Give exact meaning of a word or concept.", meaningAr: "كتابة تعريف الكلمة أو المفهوم بدقة كما ورد في الكتاب.", exampleEn: "Define software.", exampleAr: "عرف البرمجيات.", frequency: 80, level: "pass" }, { id: 6, nameEn: "Name", nameAr: "سمي", meaningEn: "State name of something without explanation.", meaningAr: "ذكر الاسم فقط دون الحاجة لأي تفاصيل إضافية.", exampleEn: "Name the CPU.", exampleAr: "سمي وحدة المعالجة المركزية.", frequency: 75, level: "pass" }, { id: 7, nameEn: "Label", nameAr: "سمي على الرسم", meaningEn: "Add names or tags to a diagram or image.", meaningAr: "كتابة أسماء الأجزاء على صورة توضيحية أو مخطط.", exampleEn: "Label cell parts.", exampleAr: "سمي أجزاء الخلية على الرسم.", frequency: 60, level: "pass" }, { id: 8, nameEn: "Give", nameAr: "أعط", meaningEn: "Provide an example or item.", meaningAr: "تقديم مثال واحد أو عنصر واحد دون شرح طويل.", exampleEn: "Give an example of input.", exampleAr: "أعط مثالاً على مدخلات الحاسوب.", frequency: 70, level: "pass" }, { id: 9, nameEn: "Match", nameAr: "طابق", meaningEn: "Link items that belong together.", meaningAr: "توصيل كل عنصر بما يناسبه من القائمة الأخرى.", exampleEn: "Match device with function.", exampleAr: "طابق الجهاز بوظيفته.", frequency: 55, level: "pass" }, { id: 10, nameEn: "Outline", nameAr: "أوجز", meaningEn: "Provide a brief overview or summary.", meaningAr: "شرح الفكرة العامة باختصار شديد دون الدخول في التفاصيل.", exampleEn: "Outline manager tasks.", exampleAr: "أوجز مهام المدير.", frequency: 65, level: "pass" }, { id: 11, nameEn: "Recall", nameAr: "استرجع", meaningEn: "Remember and state information.", meaningAr: "كتابة المعلومة كما هي محفوظة في الذاكرة تماماً.", exampleEn: "Recall startup steps.", exampleAr: "استرجع خطوات تشغيل الجهاز.", frequency: 50, level: "pass" }, { id: 12, nameEn: "Select", nameAr: "اختر", meaningEn: "Choose correct option.", meaningAr: "اختيار الإجابة الصحيحة من بين عدة خيارات.", exampleEn: "Select the right CPU.", exampleAr: "اختر نوع المعالج المناسب.", frequency: 45, level: "pass" }, { id: 13, nameEn: "Show", nameAr: "بين", meaningEn: "Provide evidence or proof.", meaningAr: "عرض الدليل سواء كان صورة أو مثالاً أو تطبيقاً عملياً.", exampleEn: "Show how the app works.", exampleAr: "بين كيفية عمل البرنامج.", frequency: 58, level: "pass" }, { id: 14, nameEn: "Use", nameAr: "استخدم", meaningEn: "Apply something correctly.", meaningAr: "تطبيق الشيء أو الأداة بالطريقة الصحيحة المحددة.", exampleEn: "Use SUM in Excel.", exampleAr: "استخدم دالة الجمع في إكسل.", frequency: 62, level: "pass" }, { id: 15, nameEn: "Complete", nameAr: "أكمل", meaningEn: "Finish a task correctly.", meaningAr: "إنهاء المهمة المطلوبة بناءً على التعليمات المعطاة.", exampleEn: "Complete the following table.", exampleAr: "أكمل الجدول التالي.", frequency: 78, level: "pass" }, { id: 16, nameEn: "Measure", nameAr: "قس", meaningEn: "Find size, amount, or degree.", meaningAr: "إيجاد الحجم أو الكمية باستخدام الأرقام والوحدات.", exampleEn: "Measure internet speed.", exampleAr: "قس سرعة الإنترنت.", frequency: 40, level: "pass" }, { id: 17, nameEn: "Recognise", nameAr: "تعرف", meaningEn: "Identify something when you see it.", meaningAr: "القدرة على تمييز الشيء ومعرفته بمجرد رؤيته.", exampleEn: "Recognise the app icon.", exampleAr: "تعرف على أيقونة البرنامج.", frequency: 35, level: "pass" }, { id: 18, nameEn: "Indicate", nameAr: "أشر إلى", meaningEn: "Point out or show something.", meaningAr: "الإشارة إلى الشيء أو الدلالة عليه دون الحاجة لشرح.", exampleEn: "Indicate the code error.", exampleAr: "أشر إلى الخطأ في الكود.", frequency: 42, level: "pass" }, { id: 19, nameEn: "Record", nameAr: "سجل", meaningEn: "Write down information accurately.", meaningAr: "تدوين البيانات والمعلومات بدقة كما هي.", exampleEn: "Record experiment results.", exampleAr: "سجل نتائج التجربة.", frequency: 52, level: "pass" }, { id: 20, nameEn: "Observe", nameAr: "لاحظ", meaningEn: "Watch something carefully.", meaningAr: "التركيز على ما يحدث وتدوين الملاحظات الدقيقة.", exampleEn: "Observe solution color change.", exampleAr: "لاحظ تغير لون المحلول.", frequency: 30, level: "pass" }, { id: 21, nameEn: "Follow", nameAr: "اتبع", meaningEn: "Carry out instructions correctly.", meaningAr: "تنفيذ التعليمات المعطاة خطوة بخطوة بدقة.", exampleEn: "Follow installation steps.", exampleAr: "اتبع خطوات التثبيت.", frequency: 68, level: "pass" }, { id: 22, nameEn: "Tick", nameAr: "علم", meaningEn: "Mark correct answer.", meaningAr: "وضع علامة (صح) بجانب الإجابة الصحيحة.", exampleEn: "Tick the correct option.", exampleAr: "علم على الخيار الصحيح.", frequency: 48, level: "pass" }, { id: 23, nameEn: "Fill in", nameAr: "عبئ", meaningEn: "Complete missing information.", meaningAr: "تعبئة الفراغات بالمعلومات الصحيحة والمناسبة.", exampleEn: "Fill in the blanks.", exampleAr: "عبئ الفراغات في الجملة.", frequency: 72, level: "pass" }, { id: 24, nameEn: "Copy", nameAr: "انسخ", meaningEn: "Write information exactly as shown.", meaningAr: "نقل النص أو المعلومات كما هي دون أي تغيير.", exampleEn: "Copy the source code.", exampleAr: "انسخ الكود البرمجي.", frequency: 25, level: "pass" }];
+
+    const meritVerbs = [{ id: 25, nameEn: "Explain", nameAr: "اشرح", meaningEn: "Show how or why something happens, using examples and reasons.", meaningAr: "توضيح كيف ولماذا يحدث الشيء مع ذكر السبب والنتيجة (استخدام Because/Therefore).", exampleEn: "Explain cybersecurity importance.", exampleAr: "اشرح أهمية الأمن السيبراني.", frequency: 98, level: "merit" }, { id: 26, nameEn: "Analyze", nameAr: "حلل", meaningEn: "Break down complex info into parts to show relationships.", meaningAr: "تفكيك الموضوع إلى أجزاء ودراسة تأثير كل جزء على الآخر.", exampleEn: "Analyze price impact on sales.", exampleAr: "حلل تأثير السعر على المبيعات.", frequency: 90, level: "merit" }, { id: 27, nameEn: "Compare", nameAr: "قارن", meaningEn: "Show similarities and differences between two or more things.", meaningAr: "ذكر أوجه التشابه والاختلاف بين شيئين أو أكثر.", exampleEn: "Compare Android and iOS.", exampleAr: "قارن بين نظامي أندرويد و iOS.", frequency: 85, level: "merit" }, { id: 28, nameEn: "Discuss", nameAr: "ناقش", meaningEn: "Explore different ideas or viewpoints before reaching a conclusion.", meaningAr: "استعراض وجهات نظر مختلفة قبل الوصول إلى استنتاج نهائي.", exampleEn: "Discuss tech impact on education.", exampleAr: "ناقش أثر التكنولوجيا على التعليم.", frequency: 82, level: "merit" }, { id: 29, nameEn: "Explain importance of", nameAr: "اشرح أهمية", meaningEn: "Show why something is important using reasons.", meaningAr: "توضيح سبب أهمية الشيء مع تدعيم ذلك بالأسباب والنتائج.", exampleEn: "Explain teamwork importance.", exampleAr: "اشرح أهمية العمل الجماعي.", frequency: 88, level: "merit" }, { id: 30, nameEn: "Examine", nameAr: "افحص", meaningEn: "Investigate something in detail to understand it better.", meaningAr: "الدخول في التفاصيل الدقيقة لفهم كيفية عمل الموضوع.", exampleEn: "Examine database structure.", exampleAr: "افحص هيكلية قاعدة البيانات.", frequency: 75, level: "merit" }, { id: 31, nameEn: "Illustrate", nameAr: "وضح", meaningEn: "Use examples or diagrams to make something clear.", meaningAr: "استخدام الأمثلة أو الرسوم التوضيحية لتوصيل الفكرة بوضوح.", exampleEn: "Illustrate system lifecycle.", exampleAr: "وضح دورة حياة النظام.", frequency: 70, level: "merit" }, { id: 32, nameEn: "Distinguish", nameAr: "ميز", meaningEn: "Recognize difference between similar things.", meaningAr: "تحديد الفرق الدقيق بين أشياء متشابهة أو متقاربة.", exampleEn: "Distinguish RAM and ROM.", exampleAr: "ميز بين الذاكرة RAM و ROM.", frequency: 65, level: "merit" }, { id: 33, nameEn: "Review", nameAr: "راجع", meaningEn: "Look back at something and comment on its effectiveness.", meaningAr: "تقييم ما تم إنجازه وذكر النقاط الجيدة وما يحتاج لتحسين.", exampleEn: "Review team performance.", exampleAr: "راجع أداء الفريق في المشروع.", frequency: 60, level: "merit" }, { id: 34, nameEn: "Explain how", nameAr: "اشرح كيف", meaningEn: "Describe process or method.", meaningAr: "شرح الخطوات أو الطريقة المتبعة بترتيب منطقي.", exampleEn: "Explain how data is encrypted.", exampleAr: "اشرح كيف يتم تشفير البيانات.", frequency: 80, level: "merit" }, { id: 35, nameEn: "Explain why", nameAr: "اشرح لماذا", meaningEn: "Give reasons for something happening.", meaningAr: "التركيز بشكل أساسي على الأسباب التي أدت لحدوث الشيء.", exampleEn: "Explain why old system failed.", exampleAr: "اشرح لماذا فشل النظام القديم.", frequency: 82, level: "merit" }, { id: 36, nameEn: "Interpret", nameAr: "فسر", meaningEn: "Explain meaning of information or data.", meaningAr: "توضيح المقصود من البيانات أو الرسوم البيانية المعطاة.", exampleEn: "Interpret survey results.", exampleAr: "فسر نتائج الاستبيان.", frequency: 55, level: "merit" }, { id: 37, nameEn: "Apply", nameAr: "طبق", meaningEn: "Use knowledge in a new situation.", meaningAr: "أخذ المعلومة واستخدامها في سياق أو مثال جديد تماماً.", exampleEn: "Apply physics laws.", exampleAr: "طبق قوانين الفيزياء في التجربة.", frequency: 62, level: "merit" }, { id: 38, nameEn: "Investigate", nameAr: "ابحث", meaningEn: "Research and examine in detail.", meaningAr: "جمع المعلومات من مصادر مختلفة وتحليلها بعمق.", exampleEn: "Investigate computer history.", exampleAr: "ابحث في تاريخ الحواسيب.", frequency: 58, level: "merit" }, { id: 39, nameEn: "Differentiate", nameAr: "فرق", meaningEn: "Show clear differences between things.", meaningAr: "توضيح الفروقات الجوهرية بين أشياء قد تبدو متشابهة.", exampleEn: "Differentiate software and hardware.", exampleAr: "فرق بين البرمجيات والعتاد.", frequency: 68, level: "merit" }, { id: 40, nameEn: "Summarise", nameAr: "لخص", meaningEn: "Present main points briefly.", meaningAr: "تقديم أهم النقاط الأساسية دون الدخول في التفاصيل المملة.", exampleEn: "Summarise report content.", exampleAr: "لخص محتوى التقرير.", frequency: 72, level: "merit" }, { id: 41, nameEn: "Explain effects of", nameAr: "اشرح التأثير", meaningEn: "Show what happens as a result of something.", meaningAr: "توضيح النتائج المترتبة على فعل أو حدث معين.", exampleEn: "Explain pollution effects.", exampleAr: "اشرح تأثير التلوث على البيئة.", frequency: 78, level: "merit" }, { id: 42, nameEn: "Examine role of", nameAr: "افحص الدور", meaningEn: "Look closely at the function of something.", meaningAr: "دراسة وظيفة الشيء وكيفية تأثيره في المنظومة.", exampleEn: "Examine CPU role.", exampleAr: "افحص دور المعالج في الحاسوب.", frequency: 64, level: "merit" }, { id: 43, nameEn: "Explore", nameAr: "استكشف", meaningEn: "Look at different aspects of something.", meaningAr: "النظر في جوانب متعددة ومختلفة لنفس الموضوع.", exampleEn: "Explore design options.", exampleAr: "استكشف خيارات التصميم المتاحة.", frequency: 50, level: "merit" }, { id: 44, nameEn: "Calculate", nameAr: "احسب", meaningEn: "Work out an answer using numbers.", meaningAr: "الوصول للنتيجة باستخدام المعادلات الرياضية والأرقام.", exampleEn: "Calculate circle area.", exampleAr: "احسب مساحة الدائرة.", frequency: 45, level: "merit" }, { id: 45, nameEn: "Classify", nameAr: "صنف", meaningEn: "Arrange items into categories.", meaningAr: "وضع كل عنصر في فئته الصحيحة بناءً على خصائصه.", exampleEn: "Classify programming languages.", exampleAr: "صنف لغات البرمجة.", frequency: 52, level: "merit" }, { id: 46, nameEn: "Estimate", nameAr: "قدر", meaningEn: "Make an approximate calculation.", meaningAr: "إجراء حساب تقريبي يعطي فكرة عامة وليس دقيقاً 100%.", exampleEn: "Estimate project cost.", exampleAr: "قدر تكلفة المشروع.", frequency: 35, level: "merit" }, { id: 47, nameEn: "Explain advantages and disadvantages of", nameAr: "اشرح الإيجابيات والسلبيات", meaningEn: "Show positives and negatives with reasons.", meaningAr: "الموازنة بين الطرفين وذكر ميزات وعيوب الشيء مع الأسباب.", exampleEn: "Explain pros and cons of remote work.", exampleAr: "اشرح إيجابيات وسلبيات العمل عن بعد.", frequency: 92, level: "merit" }];
+
+    const distinctionVerbs = [{ id: 48, nameEn: "Justify", nameAr: "برر", meaningEn: "Give valid reasons or evidence to support an answer or conclusion.", meaningAr: "إثبات وجهة النظر بالأدلة القوية وتوضيح سبب اختيار حل معين.", exampleEn: "Justify your design choice.", exampleAr: "برر اختيارك لهذا التصميم.", frequency: 95, level: "distinction" }, { id: 49, nameEn: "Evaluate", nameAr: "قيم", meaningEn: "Judge strengths, weaknesses, and overall value based on evidence.", meaningAr: "ذكر الإيجابيات والسلبيات ثم إعطاء رأي نهائي (Conclusion).", exampleEn: "Evaluate new system efficiency.", exampleAr: "قيم كفاءة النظام الجديد.", frequency: 98, level: "distinction" }, { id: 50, nameEn: "Recommend", nameAr: "اقترح", meaningEn: "Suggest a solution or action with justification.", meaningAr: "تقديم حل مقترح وتفسير لماذا يعتبر هذا الحل هو الأفضل.", exampleEn: "Recommend a sales plan.", exampleAr: "اقترح خطة لتحسين المبيعات.", frequency: 85, level: "distinction" }, { id: 51, nameEn: "Critically Evaluate", nameAr: "قيم بشكل نقدي", meaningEn: "Evaluate with depth, questioning validity and assumptions.", meaningAr: "تحليل عميق يتجاوز الإيجابيات والسلبيات لنقد الفرضيات وتقديم رأي قوي.", exampleEn: "Critically evaluate company strategy.", exampleAr: "قيم بشكل نقدي استراتيجية الشركة.", frequency: 92, level: "distinction" }, { id: 52, nameEn: "Assess impact of", nameAr: "قيم التأثير", meaningEn: "Judge how something affects another thing.", meaningAr: "إصدار حكم حول كيفية تأثير شيء ما على شيء آخر بعمق.", exampleEn: "Assess AI impact on jobs.", exampleAr: "قيم تأثير الذكاء الاصطناعي على الوظائف.", frequency: 88, level: "distinction" }, { id: 53, nameEn: "Argue", nameAr: "جادل", meaningEn: "Present a reasoned case supported by evidence.", meaningAr: "الدفاع عن رأي معين باستخدام حجج منطقية وأدلة قوية.", exampleEn: "Argue for renewable energy.", exampleAr: "جادل لصالح استخدام الطاقة المتجددة.", frequency: 75, level: "distinction" }, { id: 54, nameEn: "Conclude", nameAr: "استنتج", meaningEn: "Bring ideas together to form a final judgement.", meaningAr: "تجميع الأفكار والنتائج للوصول إلى قرار أو حكم نهائي.", exampleEn: "Conclude the best solution.", exampleAr: "استنتج أفضل طريقة للحل.", frequency: 80, level: "distinction" }, { id: 55, nameEn: "Critically Analyze", nameAr: "حلل بشكل نقدي", meaningEn: "Analyze deeply while questioning assumptions.", meaningAr: "تفكيك الموضوع بعمق مع نقد الأجزاء وتقديم رأي مدعوم بالأدلة.", exampleEn: "Critically analyze research results.", exampleAr: "حلل بشكل نقدي نتائج البحث.", frequency: 90, level: "distinction" }, { id: 56, nameEn: "Synthesize", nameAr: "ركب", meaningEn: "Combine ideas to create something new.", meaningAr: "دمج مجموعة من الأفكار المختلفة للخروج بنتيجة أو مفهوم جديد.", exampleEn: "Synthesize a new management model.", exampleAr: "ركب نموذجاً جديداً للإدارة.", frequency: 60, level: "distinction" }, { id: 57, nameEn: "Formulate", nameAr: "صغ", meaningEn: "Develop a clear and structured idea or plan.", meaningAr: "إنشاء فكرة أو خطة عمل بشكل منظم وواضح واحترافي.", exampleEn: "Formulate a marketing strategy.", exampleAr: "صغ استراتيجية تسويقية.", frequency: 70, level: "distinction" }, { id: 58, nameEn: "Validate", nameAr: "تحقق", meaningEn: "Confirm something is correct using evidence.", meaningAr: "التأكد من صحة المعلومات أو النتائج باستخدام أدلة ملموسة.", exampleEn: "Validate financial data.", exampleAr: "تحقق من صحة البيانات المالية.", frequency: 65, level: "distinction" }, { id: 59, nameEn: "Predict", nameAr: "توقع", meaningEn: "Suggest what is likely to happen next.", meaningAr: "التنبؤ بما قد يحدث مستقبلاً بناءً على المعطيات الحالية.", exampleEn: "Predict future market trends.", exampleAr: "توقع اتجاهات السوق القادمة.", frequency: 55, level: "distinction" }, { id: 60, nameEn: "Propose", nameAr: "اقترح", meaningEn: "Put forward an idea for consideration.", meaningAr: "تقديم فكرة جديدة للنقاش مع تدعيمها بتبرير منطقي.", exampleEn: "Propose a new startup project.", exampleAr: "اقترح مشروعاً ريادياً جديداً.", frequency: 72, level: "distinction" }, { id: 61, nameEn: "Critique", nameAr: "انقد", meaningEn: "Give a detailed critical evaluation.", meaningAr: "تقديم تقييم نقدي مفصل يبرز العيوب ونقاط الضعف بوضوح.", exampleEn: "Critique the study methodology.", exampleAr: "انقد منهجية الدراسة.", frequency: 68, level: "distinction" }, { id: 62, nameEn: "Appraise", nameAr: "ثمن", meaningEn: "Assess value or quality.", meaningAr: "تقييم القيمة أو الجودة بشكل مهني واحترافي.", exampleEn: "Appraise real estate value.", exampleAr: "ثمن قيمة الأصول العقارية.", frequency: 50, level: "distinction" }, { id: 63, nameEn: "Determine", nameAr: "حدد", meaningEn: "Decide after careful consideration.", meaningAr: "الوصول إلى قرار نهائي بعد عملية تحليل وتفكير عميقة.", exampleEn: "Determine the best career path.", exampleAr: "حدد المسار الوظيفي الأنسب.", frequency: 78, level: "distinction" }, { id: 64, nameEn: "Develop", nameAr: "طور", meaningEn: "Improve or expand something.", meaningAr: "العمل على تحسين الشيء أو توسيعه لجعله أقوى وأفضل.", exampleEn: "Develop a mobile application.", exampleAr: "طور تطبيقاً للهواتف الذكية.", frequency: 82, level: "distinction" }, { id: 65, nameEn: "Defend", nameAr: "دافع", meaningEn: "Support an idea against criticism.", meaningAr: "إثبات صحة الرأي والدفاع عنه في وجه الانتقادات الموجهة.", exampleEn: "Defend your thesis.", exampleAr: "دافع عن أطروحتك العلمية.", frequency: 62, level: "distinction" }, { id: 66, nameEn: "Integrate", nameAr: "ادمج", meaningEn: "Combine parts into a whole.", meaningAr: "ربط الأجزاء المختلفة مع بعضها البعض بشكل ذكي ومتكامل.", exampleEn: "Integrate new techs.", exampleAr: "ادمج التقنيات الجديدة في العمل.", frequency: 58, level: "distinction" }, { id: 67, nameEn: "Optimize", nameAr: "حسن", meaningEn: "Make something as effective as possible.", meaningAr: "جعل الشيء يعمل بأفضل أداء ممكن مع تقليل المشاكل للحد الأدنى.", exampleEn: "Optimize website performance.", exampleAr: "حسن أداء الموقع الإلكتروني.", frequency: 74, level: "distinction" }];
+
+    const allVerbs = [...passVerbs, ...meritVerbs, ...distinctionVerbs];
+
+    const grid = document.getElementById('verbsGrid');
+    const searchInput = document.getElementById('searchInput');
+    const statsBar = document.getElementById('statsBar');
+    const noResults = document.getElementById('noResults');
+    let currentFilter = 'all';
+
+    function renderVerbs(items) {
+      grid.innerHTML = '';
+
+      if (items.length === 0) {
+        noResults.classList.remove('hidden');
+        return;
+      }
+      noResults.classList.add('hidden');
+
+      items.forEach((verb, index) => {
+        let levelClass = '';
+        let badgeClass = '';
+        let levelText = '';
+
+        if (verb.level.toLowerCase() === 'pass') {
+          levelClass = 'pass';
+          badgeClass = 'badge-pass';
+          levelText = 'Pass';
+        } else if (verb.level.toLowerCase() === 'merit') {
+          levelClass = 'merit';
+          badgeClass = 'badge-merit';
+          levelText = 'Merit';
+        } else {
+          levelClass = 'distinction';
+          badgeClass = 'badge-distinction';
+          levelText = 'Distinction';
+        }
+
+        const card = `
+                    <div class="glass-card ${levelClass} rounded-3xl p-6 flex flex-col h-full animate-fade-in-up" 
+                         style="animation-delay: ${Math.min(index * 0.05, 0.5)}s">
+                        
+                        <div class="bg-watermark">${verb.nameEn.charAt(0)}</div>
+                        
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="level-badge ${badgeClass}">${levelText}</span>
+                                <span class="text-white/20 font-mono text-xs">#${verb.id}</span>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h3 class="text-3xl font-bold mb-1 text-white">${verb.nameAr}</h3>
+                                <div class="text-lg text-blue-300 font-bold font-mono tracking-wide">${verb.nameEn}</div>
+                            </div>
+                            
+                            <div class="mb-6 flex-grow">
+                                <p class="text-gray-300 text-sm leading-relaxed mb-4 bg-slate-900/30 p-3 rounded-xl border border-white/5">
+                                    <span class="text-blue-400 font-bold block mb-1 text-xs uppercase tracking-wider">Meaning:</span>
+                                    ${verb.meaningAr}
+                                    <span class="block text-xs text-gray-500 mt-1 italic" dir="ltr">${verb.meaningEn}</span>
+                                </p>
+                            </div>
+
+                            <div class="mt-auto">
+                                <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                                    <span class="text-yellow-500/80 font-bold text-xs block mb-2 flex items-center gap-1">
+                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+                                        مثال عملي
+                                    </span>
+                                    <p class="text-sm text-gray-200 font-medium mb-1">"${verb.exampleAr}"</p>
+                                    <p class="text-xs text-gray-500 font-mono" dir="ltr">"${verb.exampleEn}"</p>
+                                </div>
+                                
+                                <div class="mt-4 opacity-60 hover:opacity-100 transition-opacity" title="تكرار الظهور في الامتحانات">
+                                    <div class="flex justify-between text-[10px] text-gray-400 mb-1">
+                                        <span>التكرار في الامتحانات</span>
+                                        <span>${verb.frequency}%</span>
+                                    </div>
+                                    <div class="frequency-bar">
+                                        <div class="frequency-fill" style="width: ${verb.frequency}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+        grid.innerHTML += card;
+      });
+    }
+
+    function filterVerbs(level) {
+      currentFilter = level;
+
+      // Update UI
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === level) {
+          btn.classList.add('active', 'bg-slate-700', 'text-white');
+          btn.classList.remove('bg-slate-800', 'text-gray-300');
+          // Add specific color glows
+          if (level === 'pass') btn.className = btn.className.replace(/bg-.*-950\/40/, 'bg-emerald-600');
+          if (level === 'merit') btn.className = btn.className.replace(/bg-.*-950\/40/, 'bg-blue-600');
+          if (level === 'distinction') btn.className = btn.className.replace(/bg-.*-950\/40/, 'bg-amber-600');
+        } else {
+          btn.classList.remove('active', 'bg-slate-700', 'text-white', 'bg-emerald-600', 'bg-blue-600', 'bg-amber-600');
+          // Reset to default
+          if (btn.dataset.filter === 'all') btn.classList.add('bg-slate-800', 'text-gray-300');
+          if (btn.dataset.filter === 'pass') btn.classList.add('bg-emerald-950/40', 'text-emerald-400');
+          if (btn.dataset.filter === 'merit') btn.classList.add('bg-blue-950/40', 'text-blue-400');
+          if (btn.dataset.filter === 'distinction') btn.classList.add('bg-amber-950/40', 'text-amber-400');
+        }
+      });
+
+      applySearchAndFilter();
+    }
+
+    function applySearchAndFilter() {
+      const query = searchInput.value.toLowerCase().trim();
+      const filtered = allVerbs.filter(verb => {
+        const matchesLevel = currentFilter === 'all' || verb.level.toLowerCase() === currentFilter;
+        const matchesSearch =
+          verb.nameEn.toLowerCase().includes(query) ||
+          verb.nameAr.includes(query) ||
+          verb.meaningAr.includes(query) ||
+          verb.meaningEn.toLowerCase().includes(query);
+        return matchesLevel && matchesSearch;
+      });
+
+      // Update stats
+      const count = filtered.length;
+      const total = allVerbs.length;
+      statsBar.innerHTML = `تم العثور على <span class="text-white font-bold">${count}</span> نتيجة من أصل ${total}`;
+
+      renderVerbs(filtered);
+    }
+
+    searchInput.addEventListener('input', applySearchAndFilter);
+
+    // Initial render
+    filterVerbs('all');
+    statsBar.innerHTML = `تم العثور على <span class="text-white font-bold">${allVerbs.length}</span> جملة أمر`;
+
+  </script>
+</body>
+
+</html>
